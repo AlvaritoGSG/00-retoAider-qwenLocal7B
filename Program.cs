@@ -1,41 +1,32 @@
 using System;
 
-// Value types store data directly in memory, while reference types store a pointer to the data.
-// For currency values, we use decimal because it provides higher precision and avoids issues with floating-point arithmetic.
-// float and double are value types that can introduce rounding errors when dealing with financial calculations.
+// El método se define al final o se usa una función local
+decimal amountToConvert = 0;
+decimal rate = 0;
 
-decimal ConvertCurrency(decimal amount, decimal exchangeRate)
+try
 {
-    if (amount < 0)
-    {
-        throw new ArgumentException("Amount cannot be negative.");
-    }
+    Console.Write("Enter the amount to convert: ");
+    amountToConvert = decimal.Parse(Console.ReadLine());
 
-    return amount * exchangeRate;
+    Console.Write("Enter the exchange rate: ");
+    rate = decimal.Parse(Console.ReadLine());
+
+    decimal result = ConvertCurrency(amountToConvert, rate);
+    Console.WriteLine($"Converted Amount: {result}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Invalid input.");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine(ex.Message);
 }
 
-class Program
+// Función local
+decimal ConvertCurrency(decimal amount, decimal exchangeRate)
 {
-    static void Main()
-    {
-        try
-        {
-            Console.Write("Enter the amount to convert: ");
-            decimal amount = decimal.Parse(Console.ReadLine());
-
-            Console.Write("Enter the exchange rate: ");
-            decimal exchangeRate = decimal.Parse(Console.ReadLine());
-
-            decimal result = ConvertCurrency(amount, exchangeRate);
-            Console.WriteLine($"Converted Amount: {result}");
-        }
-        catch (FormatException)
-        {
-            Console.WriteLine("Invalid input. Please enter a valid number.");
-        }
-        catch (ArgumentException ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
-    }
+    if (amount < 0) throw new ArgumentException("Amount cannot be negative.");
+    return amount * exchangeRate;
 }
